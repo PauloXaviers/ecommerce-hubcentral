@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 import { type Product } from '../types/product';
 import toast from 'react-hot-toast';
 
-type CartProduct = Product & { quantity: number };
+export type CartProduct = Product & { quantity: number };
 
 type UseCart = {
   cart: CartProduct[];
