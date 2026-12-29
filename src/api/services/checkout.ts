@@ -4,6 +4,7 @@ import { database, auth } from '@/config/firebase';
 import { orderSchema, cartSchema, type OrderType } from '@/types/order';
 import { AppError } from '@/types/error';
 import { getAddress } from './address';
+import { calculateCartItemsCount, calculateCartTotal } from '@/utils/priceCalculator';
 
 export async function checkout(
   cart: CartProduct[]
@@ -33,8 +34,8 @@ export async function checkout(
       createdAt: Date.now(),
       cart: cartResult.data,
       address: response.data,
-      totalPrice: cartResult.data.reduce((acc, item) => acc + item.price * item.quantity, 0),
-      totalItems: cartResult.data.reduce((acc, item) => acc + item.quantity, 0),
+      totalPrice: calculateCartTotal(cartResult.data),
+      totalItems: calculateCartItemsCount(cartResult.data),
     };
 
     const orderResult = orderSchema.omit({ id: true }).safeParse(orderPayload);
@@ -46,7 +47,7 @@ export async function checkout(
       );
     }
 
-    const reference = ref(database, `orders/${user.uid}`);
+    const reference = ref(database, `orders/user-${user.uid}`);
     const orderRef = push(reference);
 
     if (orderRef.key === null) {
