@@ -7,13 +7,14 @@ import { useEffect } from 'react';
 import { Button } from '../Button/Button';
 import { PlusIcon, MinusIcon, TrashIcon } from '@phosphor-icons/react';
 import { currencyFormatter } from '../../utils/currencyFormatter';
+import { useNavigate } from 'react-router-dom';
 
 const Cart = () => {
   const cartVariants: Variants = {
     hidden: { x: 100, transition: { ease: 'easeInOut', duration: 0.5 }, opacity: 0 },
     visible: { x: 0, transition: { ease: 'easeInOut', duration: 0.5 }, opacity: 1 },
   };
-
+  const navigate = useNavigate()
   const cart = useCart((state) => state.cart);
   const toggleCartOpen = useCart((state) => state.toggleCartOpen);
   const addCart = useCart((state) => state.addCart);
@@ -96,7 +97,7 @@ const Cart = () => {
           {cart.length !== 0 && (
             <>
               <p>Total: {currencyFormatter(total)}</p>
-              <Button buttonColor="green" borderRadius="default">
+              <Button buttonColor="green" borderRadius="default" onClick={() => navigate("/checkout")} >
                 Finalizar compra
               </Button>
             </>
