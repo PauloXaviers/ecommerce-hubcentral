@@ -10,11 +10,11 @@ import { useCart } from '../../context/useCart';
 const ProductDetails = () => {
   const product = useProduct((state) => state.selectedProduct);
   const addCart = useCart((state) => state.addCart);
-
   const {
     carouselContainerRef,
     scrollWidth,
     selectedImage,
+    handleClickPurchase,
     handleClickSelectImage,
     onDragEnd,
     onDragStart,
@@ -78,7 +78,9 @@ const ProductDetails = () => {
           >
             Adicionar ao carrinho
           </Button>
-          <Button buttonColor="green">Comprar</Button>
+          <Button type="button" buttonColor="green" onClick={() => handleClickPurchase(product)}>
+            Comprar
+          </Button>
         </div>
       </div>
     </section>
