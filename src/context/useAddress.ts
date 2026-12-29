@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 type AddressProps = {
   address: AddressType | null;
   isLoading: boolean;
+  isLoadingAddress: boolean;
   getAddress: () => Promise<void>;
   saveNewAddress: (address: AddressType) => Promise<void>;
 };
@@ -15,7 +16,11 @@ type AddressProps = {
 export const useAddress = create<AddressProps>((set) => ({
   address: null,
   isLoading: false,
+  isLoadingAddress: false,
   getAddress: async () => {
+    set(() => ({
+      isLoadingAddress: true,
+    }));
     try {
       const response = await getAddress();
       set(() => ({
@@ -28,6 +33,10 @@ export const useAddress = create<AddressProps>((set) => ({
         }));
       }
       throw err;
+    } finally {
+      set(() => ({
+        isLoadingAddress: false,
+      }));
     }
   },
   saveNewAddress: async (address: AddressType) => {
