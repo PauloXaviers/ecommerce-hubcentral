@@ -5,7 +5,7 @@ export interface Product {
   price: number;
   category: string;
   rating: number;
-  stock: string;
+  stock: number;
   images: string[];
   tags?: string[];
 }

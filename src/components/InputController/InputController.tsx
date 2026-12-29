@@ -2,6 +2,7 @@ import type { InputHTMLAttributes } from 'react';
 import { type Control, type FieldPath, type FieldValues, Controller } from 'react-hook-form';
 import { Field, FieldLabel, FieldError } from '../ui/field';
 import { Input } from '../ui/input';
+import { cn } from '@/lib/utils';
 
 type InputController<T extends FieldValues> = {
   control: Control<T>;
@@ -15,6 +16,7 @@ const InputController = <T extends FieldValues>({
   name,
   label,
   inputId,
+  className,
   ...rest
 }: InputController<T>) => {
   return (
@@ -25,7 +27,13 @@ const InputController = <T extends FieldValues>({
         <Field data-invalid={fieldState.error}>
           <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
 
-          <Input {...rest} {...field} id={inputId} aria-invalid={fieldState.invalid} />
+          <Input
+            {...rest}
+            {...field}
+            id={inputId}
+            aria-invalid={fieldState.invalid}
+            className={cn('tw:text-sm', className)}
+          />
 
           {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
         </Field>

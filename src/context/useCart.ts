@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 import { type Product } from '../types/product';
 import toast from 'react-hot-toast';
 
-type CartProduct = Product & { quantity: number };
+export type CartProduct = Product & { quantity: number };
 
 type UseCart = {
   cart: CartProduct[];
@@ -12,6 +12,7 @@ type UseCart = {
   addCart: (product: Product) => void;
   removeFromCart: (product: Product) => void;
   removeQuantity: (product: Product) => void;
+  clearCart: () => void;
 };
 
 export const useCart = create<UseCart>()(
@@ -53,6 +54,10 @@ export const useCart = create<UseCart>()(
           }),
         }));
         toast.success('Quantidade removida com sucesso');
+      },
+      clearCart: () => {
+        set({ cart: [] });
+        useCart.persist.clearStorage();
       },
     }),
     {

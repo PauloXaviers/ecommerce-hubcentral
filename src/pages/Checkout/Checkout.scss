@@ -1,0 +1,90 @@
+@use '../../styles/mixins' as mix;
+@use '../../styles/variables' as var;
+
+.checkout-page {
+    width: 100%;
+    @include mix.flex-center(column);
+    gap: 20px;
+    min-height: 100vh;
+    overflow-x: clip !important;
+
+    h1 {
+        font-size: clamp(1.4rem, 5vw, 1.6rem);
+        color: var.$gray-dark-color;
+        font-weight: var.$font-weight-medium;
+    }
+
+    .checkout-step-container {
+        position: relative;
+        margin: 10px 16px;
+        width: calc(100% - 32px);
+        min-height: 80vh;
+        gap: 30px;
+        @include mix.flex-center(column);
+        justify-content: start;
+        border: 1px solid var.$gray-light-color;
+        border-radius: 10px;
+        box-shadow: 0px 1px 20px rgba(0, 0, 0, 0.20);
+
+        .checkout-return-container {
+            position: relative;
+            width: 100%;
+            margin-bottom: 30px;
+
+            .checkout-return-button {
+                position: absolute;
+                left: 20px;
+                top: 25px;
+            }
+        }
+
+        .checkout-content-container {
+            width: 90%;
+            padding-inline: 10px;
+            margin-top: 10px;
+            margin-bottom: 80px;
+        }
+
+        .checkout-content-container>section {
+            width: 100%;
+            align-items: start;
+        }
+
+        .checkout-content-container .card {
+            button {
+                background: transparent;
+                border: none;
+            }
+        }
+
+        .checkout-content-container .card.row {
+            width: min(100%, clamp(22.688rem, 30vw, 39.938rem));
+        }
+
+        .checkout-navigation-container {
+            width: 90%;
+            position: absolute;
+            bottom: 20px;
+            z-index: 10;
+            padding: 12px 0;
+
+            @include mix.flex-center(row);
+            justify-content: space-between;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .checkout-page {
+        .checkout-step-container {
+            align-items: center;
+            margin-inline: 16px;
+
+            .checkout-content-container {
+                @include mix.flex-center(column);
+                width: 100%;
+                padding-inline: 12px;
+            }
+        }
+    }
+}

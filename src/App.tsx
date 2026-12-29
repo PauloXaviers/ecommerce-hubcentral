@@ -12,6 +12,8 @@ import ForgetPassword from './pages/Auth/ForgetPassword';
 import { useAuth } from './context/auth/useAuth';
 import { Navigate } from 'react-router-dom';
 import UserSettings from './pages/Auth/UserSettings/UserSettings';
+import Checkout from './pages/Checkout/Checkout';
+import OrderApproved from './pages/Checkout/OrderApproved';
 
 const App = () => {
   const { pathname, search } = useLocation();
@@ -38,6 +40,8 @@ const App = () => {
             element={user ? <UserSettings /> : <Navigate to="/signin" replace />}
           />
         </Route>
+        <Route path="/checkout" element={user ? <Checkout /> : <Navigate to="/signin" replace />} />
+        <Route path="/order-approved" element={user ? <OrderApproved /> : <Navigate to="/signin" replace />} />
         <Route path="/signin" element={user ? <Navigate to="/" replace /> : <SignIn />} />
         <Route path="/signup" element={user ? <Navigate to="/" replace /> : <SignUp />} />
         <Route path="/forget-password" element={user ? <Navigate to="/" replace /> : <ForgetPassword />} />

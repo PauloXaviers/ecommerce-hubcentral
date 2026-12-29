@@ -7,6 +7,7 @@
 @source './components/ui';
 @source './pages/Auth';
 @source './components/';
+@source './pages/Checkout/';
 
 @custom-variant dark (&:is(.dark *));
 

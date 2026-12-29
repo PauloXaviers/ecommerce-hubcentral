@@ -1,8 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useProduct } from '../context/useProduct';
+import type { Product } from '@/types/product';
+import { useNavigate } from 'react-router-dom';
+import { useCart } from '@/context/useCart';
 
 export const useProductDetails = () => {
   const product = useProduct((state) => state.selectedProduct);
+  const addCart = useCart((state) => state.addCart);
+  const navigate = useNavigate();
   const [scrollWidth, setScrollWidth] = useState(0);
   const [selectedImage, setSelectedImage] = useState(product?.images[0]);
   const [isDragging, setIsDragging] = useState(false);
@@ -31,5 +36,21 @@ export const useProductDetails = () => {
     [isDragging, product?.images]
   );
 
-  return { scrollWidth, carouselContainerRef, handleClickSelectImage, selectedImage, onDragStart, onDragEnd };
+  const handleClickPurchase = useCallback(
+    (selectedProduct: Product) => {
+      addCart(selectedProduct);
+      navigate('/checkout');
+    },
+    [addCart, navigate]
+  );
+
+  return {
+    scrollWidth,
+    carouselContainerRef,
+    selectedImage,
+    handleClickPurchase,
+    handleClickSelectImage,
+    onDragStart,
+    onDragEnd,
+  };
 };
