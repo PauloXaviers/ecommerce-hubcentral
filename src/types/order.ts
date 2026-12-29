@@ -9,9 +9,8 @@ export const cartSchema = z.array(
     price: z.number(),
     category: z.string(),
     rating: z.number(),
-    stock: z.string(),
+    stock: z.number(),
     images: z.array(z.string()),
-    tags: z.array(z.string()),
     quantity: z.number(),
   })
 );
